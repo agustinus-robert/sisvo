@@ -12,20 +12,16 @@ class RoleUserSeeders extends Seeder
     {
         $users = [
             [
-                'email' => 'admin@example.com',
+                'email' => 'admin@gmail.com',
                 'role' => 'admin',
             ],
             [
-                'email' => 'operator1@example.com',
-                'role' => 'operator',
+                'email' => 'tina@gmail.com',
+                'role' => 'customer',
             ],
             [
-                'email' => 'operator2@example.com',
-                'role' => 'operator',
-            ],
-            [
-                'email' => 'operator3@example.com',
-                'role' => 'operator',
+                'email' => 'agus@gmail.com',
+                'role' => 'customer',
             ],
         ];
 

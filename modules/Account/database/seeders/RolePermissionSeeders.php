@@ -21,11 +21,12 @@ class RolePermissionSeeders extends Seeder
                         'permission.manage',
                     ], true),
 
-                    'operator' => in_array($permission->slug, [
+                    'customer' => in_array($permission->slug, [
                         'dashboard.view',
-                        'incoming.view',
-                        'incoming.create',
-                        'incoming.update',
+                        'video.view',
+                        'approvideo.view',
+                        'approvideo.create',
+                        'approvideo.update',
                     ], true),
 
                     default => false,
