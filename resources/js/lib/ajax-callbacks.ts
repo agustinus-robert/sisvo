@@ -1,15 +1,28 @@
 import { toast } from 'sonner';
 import { Modal } from 'bootstrap';
+import { uploadVideo } from '@/lib/ajax';
 
 interface Flash {
     success?: string;
     error?: string;
+    video_id?: number;
+}
+
+interface PendingVideo {
+    videoId?: number;
+    file: File;
+    duration: number;
 }
 
 let resetForm: (() => void) | null = null;
+let pendingVideo: PendingVideo | null = null;
 
 export function setFormReset(callback: (() => void) | null) {
     resetForm = callback;
+}
+
+export function setVideoUpload(video: PendingVideo | null) {
+    pendingVideo = video;
 }
 
 export function ajaxCallbacks() {
@@ -20,13 +33,31 @@ export function ajaxCallbacks() {
             if (flash.success) {
                 toast.success(flash.success);
 
+                if (pendingVideo) {
+                    const videoId = Number(
+                        pendingVideo.videoId ?? flash.video_id ?? 0,
+                    );
+
+                    if (videoId > 0) {
+                        void uploadVideo({
+                            videoId,
+                            file: pendingVideo.file,
+                            duration: pendingVideo.duration,
+                        });
+                    } else {
+                        toast.error('ID video tidak ditemukan untuk upload.');
+                        console.log('Flash:', flash);
+                    }
+
+                    pendingVideo = null;
+                }
+
                 resetForm?.();
 
                 const modalElement = document.getElementById('dynamicModal');
 
                 if (modalElement) {
                     const modal = Modal.getInstance(modalElement);
-
                     modal?.hide();
                 }
             }

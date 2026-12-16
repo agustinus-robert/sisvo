@@ -1,5 +1,6 @@
 import React from 'react';
 import { createInertiaApp } from '@inertiajs/react';
+import VideoUploadToast from '@/components/video-upload-toast';
 
 import '../css/app.css';
 import 'leaflet/dist/leaflet.css';
@@ -101,6 +102,7 @@ createInertiaApp({
                 {theme === 'bootstrap' && <BoostrapScript />}
 
                 {app}
+                <VideoUploadToast />
                 <Toaster position="top-right" richColors />
             </TooltipProvider>
         );
