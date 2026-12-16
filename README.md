@@ -31,7 +31,7 @@ PHP, Composer, Node.js, dan MySQL tidak perlu diinstal secara manual di komputer
 
 ```bash
 git clone <repository-url>
-cd laravt
+cd <nama folder hasil clone anda>
 ```
 
 ### 2. Konfigurasi Environment
