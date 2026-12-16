@@ -36,6 +36,17 @@ export const mainNavGroups: NavGroup[] = [
     },
 
     {
+        title: 'Master Data',
+        items: [
+            {
+                title: 'Category',
+                href: '/master/category',
+                icon: Tags,
+            },
+        ],
+    },
+
+    {
         title: 'Manajemen User',
         items: [
             {
