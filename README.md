@@ -1,6 +1,6 @@
 # Sistem Informasi Video
 
-Aplikasi Pengelolaan data video
+Aplikasi Pengelolaan Data Video.
 
 ## Teknologi yang Digunakan
 
@@ -84,19 +84,19 @@ Jalankan perintah berikut:
 docker compose up -d --build
 ```
 
-Setelah build jadi, jalankan generate key:
+Setelah build selesai, jalankan generate key:
 
 ```bash
 docker compose exec app php artisan key:generate --force
 ```
 
-Lalu masukkan perintah sampai vite & app jalan
+Lalu masukkan perintah berikut untuk melihat proses aplikasi:
 
 ```bash
 docker compose logs -f app
 ```
 
-Setelah muncul informasi "vite running", "reverb running", "server running", lalu akses:
+Setelah muncul informasi "vite running", "reverb running", dan "server running", akses:
 
 ```bash
 http://localhost:8000
@@ -124,7 +124,7 @@ Setelah seluruh container berhasil berjalan, aplikasi dapat diakses melalui brow
 
 ### 5. Akses User
 
-Pengguna yang bisa di ujicoba
+Pengguna yang bisa diuji coba:
 
 | Username        | Password | Role     |
 | --------------- | -------- | -------- |
@@ -132,11 +132,100 @@ Pengguna yang bisa di ujicoba
 | tina@gmail.com  | usr123   | customer |
 | agus@gmail.com  | usr445   | customer |
 
+## Instalasi Manual (Tanpa Docker)
+
+Jika ingin menjalankan aplikasi tanpa Docker, pastikan sudah menginstal PHP 8.4, Composer, Node.js 24, NPM, MySQL 8.4, dan Redis 7.
+
+### 1. Clone Repository
+
+```bash
+git clone <repository-url>
+cd <nama folder hasil clone anda>
+```
+
+### 2. Install Dependency
+
+Install dependency Laravel:
+
+```bash
+composer install
+```
+
+Install dependency JavaScript:
+
+```bash
+npm install
+```
+
+### 3. Konfigurasi Environment
+
+Salin file `.env.example` menjadi `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Sesuaikan konfigurasi database dan service pada file `.env` dengan lingkungan lokal.
+
+Contoh konfigurasi:
+
+```env
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sisvo
+DB_USERNAME=root
+DB_PASSWORD=
+
+REDIS_CLIENT=phpredis
+REDIS_HOST=127.0.0.1
+REDIS_PORT=6379
+```
+
+Pastikan database `sisvo` sudah dibuat dan MySQL serta Redis sudah berjalan.
+
+### 4. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+### 5. Jalankan Migrasi dan Seeder
+
+Jalankan perintah berikut untuk melakukan instalasi database, migrasi tabel, dan seeder:
+
+```bash
+php artisan app:install
+```
+
+### 6. Jalankan Aplikasi
+
+Jalankan Laravel:
+
+```bash
+php artisan serve
+```
+
+Jalankan Vite pada terminal terpisah:
+
+```bash
+npm run dev
+```
+
+Aplikasi dapat diakses melalui:
+
+```bash
+http://127.0.0.1:8000
+```
+
 ## Catatan
 
-- Pastikan Docker Desktop sudah berjalan sebelum menjalankan aplikasi.
+- Pastikan Docker Desktop sudah berjalan sebelum menjalankan aplikasi menggunakan Docker.
 - Vite berjalan secara otomatis bersama container aplikasi.
 - Dependensi NPM diinstal secara otomatis.
 - Laravel dan Reverb berjalan pada container yang terpisah.
 - MySQL dan Redis menggunakan healthcheck untuk memastikan service siap sebelum container yang bergantung padanya dijalankan.
 - Setelah instalasi awal, gunakan `docker compose up -d` untuk menjalankan kembali aplikasi tanpa melakukan build ulang.
+- Untuk instalasi manual, pastikan seluruh service yang dibutuhkan, seperti MySQL dan Redis, sudah berjalan.
