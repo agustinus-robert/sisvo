@@ -1,0 +1,79 @@
+@import '@blocknote/core/fonts/inter.css';
+@import '@blocknote/shadcn/style.css';
+
+@import '../../node_modules/filepond/dist/filepond.min.css';
+@import '../../node_modules/filepond-plugin-image-preview/dist/filepond-plugin-image-preview.css';
+
+.blocknote-wrapper {
+    width: 100%;
+    min-width: 0;
+    height: 400px;
+    min-height: 400px;
+    max-height: 400px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    box-sizing: border-box;
+}
+
+.thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #d1d5db transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+    height: 4px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 9999px;
+}
+
+.blocknote-container {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.blocknote-container .bn-container {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.blocknote-container .bn-editor {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 1rem 2rem 2rem 4rem;
+}
+
+.blocknote-container .bn-block {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.blocknote-container .bn-block-content {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.blocknote-container .bn-side-menu {
+    left: 1.5rem !important;
+}

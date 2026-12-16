@@ -1,0 +1,14 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+button {
+    border-radius: var(--bs-border-radius);
+    outline: 1px solid #dee2e6;
+    outline-offset: 0;
+}
+
+svg.lucide {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+    max-width: none;
+}

@@ -1,0 +1,75 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Laravel API Documentation",
+        "description": "Dokumentasi API Laravel Modules",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/account/account-api": {
+            "get": {
+                "tags": [
+                    "Account"
+                ],
+                "summary": "Menampilkan daftar account",
+                "operationId": "0ee4881ca5761e324586757950d73ae2",
+                "responses": {
+                    "200": {
+                        "description": "Berhasil mengambil data account"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Account"
+                ],
+                "summary": "Menambahkan account",
+                "operationId": "903c49d68b76902c6889419d32d782d7",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Budi"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "budi@example.com"
+                                    },
+                                    "role": {
+                                        "type": "string",
+                                        "example": "User"
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "email",
+                                    "role"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Account berhasil ditambahkan"
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Account",
+            "description": "Account"
+        }
+    ]
+}
