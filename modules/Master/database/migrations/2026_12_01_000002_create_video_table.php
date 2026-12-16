@@ -4,6 +4,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Modules\Master\App\Enums\VideoStatus;
 use Modules\Transaction\App\Enums\VideoAccessRequestStatus;
 
 return new class extends Migration
@@ -20,9 +21,9 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->text('description')->nullable();
             $table->string('thumbnail')->nullable();
-            $table->string('video_path');
+            $table->string('video_path')->nullable();
             $table->unsignedInteger('duration')->nullable();
-            $table->enum('status', ['draft', 'published', 'archived'])->default('draft');
+            $table->enum('status', array_column(VideoStatus::cases(), 'value'))->default(VideoStatus::DRAFT->value);
             $table->timestamps();
         });
 
