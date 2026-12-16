@@ -13,6 +13,8 @@ import {
     ListCheck,
     Languages,
     PackagePlus,
+    SquarePlay,
+    FileKey,
 } from 'lucide-react';
 
 import { dashboard } from '@/routes';
@@ -43,21 +45,26 @@ export const mainNavGroups: NavGroup[] = [
                 href: '/master/category',
                 icon: Tags,
             },
-        ],
-    },
-
-    {
-        title: 'Manajemen User',
-        items: [
             {
-                title: 'User',
+                title: 'Customer',
                 href: '/account/user',
                 icon: User,
             },
             {
-                title: 'Role',
-                href: '/account/role',
-                icon: Settings,
+                title: 'Video',
+                href: '/master/video',
+                icon: SquarePlay,
+            },
+        ],
+    },
+
+    {
+        title: 'Transaksi',
+        items: [
+            {
+                title: 'Pengjuan Akses Video',
+                href: '#',
+                icon: FileKey,
             },
             // {
             //     title: 'Permission',
@@ -66,4 +73,20 @@ export const mainNavGroups: NavGroup[] = [
             // },
         ],
     },
+
+    // {
+    //     title: 'Manajemen User',
+    //     items: [
+    //         {
+    //             title: 'Role',
+    //             href: '/account/role',
+    //             icon: Settings,
+    //         },
+    //         // {
+    //         //     title: 'Permission',
+    //         //     href: '/account/permission',
+    //         //     icon: Shield,
+    //         // },
+    //     ],
+    // },
 ];
