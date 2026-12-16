@@ -48,4 +48,8 @@ class Category extends Model
             }
         });
     }
+
+    public function video(){
+        $this->hasMany(Video::class, 'category_id', 'id');
+    }
 }
