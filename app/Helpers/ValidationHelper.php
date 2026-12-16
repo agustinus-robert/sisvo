@@ -18,3 +18,13 @@ if (! function_exists('validateRequest')) {
         return $validator->validated();
     }
 }
+
+if (!function_exists('formatOptions')) {
+    function formatOptions($items)
+    {
+        return $items->map(fn ($item) => [
+            'name' => $item->name,
+            'value' => $item->id,
+        ])->toArray();
+    }
+}
