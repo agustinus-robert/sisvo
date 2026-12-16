@@ -223,7 +223,9 @@ export default function Datatable2({
                 aria-labelledby="dynamicModalLabel"
                 aria-hidden="true"
             >
-                <div className="modal-dialog modal-dialog-centered">
+                <div
+                    className={`modal-dialog ${options?.[0]?.modalSize} modal-dialog-centered`}
+                >
                     <div className="modal-content shadow border-0">
                         <div className="modal-header bg-dark text-white">
                             <h5

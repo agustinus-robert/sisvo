@@ -41,6 +41,7 @@ export interface Options {
     bulkDelete: boolean;
     inputRanged: boolean;
     formModal: boolean;
+    modalSize?: string;
 }
 
 export interface Datatable {
